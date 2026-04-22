@@ -1,0 +1,292 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.columns-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 30px;
+    min-height: 600px;
+}
+
+.column {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid #e9ecef;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.column:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.column h2 {
+    color: #667eea;
+    font-size: 18px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #667eea;
+}
+
+.column-content {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 15px;
+    max-height: 400px;
+}
+
+.column-content ul {
+    list-style: none;
+}
+
+.column-content li {
+    padding: 10px;
+    margin-bottom: 8px;
+    background: white;
+    border-left: 3px solid #667eea;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.column-content li:hover {
+    background: #f0f1ff;
+    padding-left: 15px;
+}
+
+.column-content li strong {
+    color: #333;
+    display: block;
+}
+
+.column-content li p {
+    color: #666;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.access-status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.access-status.active {
+    background: #d4edda;
+    color: #155724;
+}
+
+.access-status:not(.active) {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Permissões - checkboxes */
+.column-content div {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 8px;
+    background: white;
+    border-radius: 4px;
+    border-left: 3px solid #667eea;
+}
+
+.column-content div input[type="checkbox"] {
+    margin-right: 10px;
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+}
+
+.column-content div label {
+    cursor: pointer;
+    flex: 1;
+    color: #333;
+    font-weight: 500;
+}
+
+/* Estilos para tabelas */
+.user-table,
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.user-table thead,
+.data-table thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    position: sticky;
+    top: 0;
+}
+
+.user-table th,
+.data-table th {
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+    border-bottom: 2px solid #667eea;
+}
+
+.user-table tbody tr,
+.data-table tbody tr {
+    border-bottom: 1px solid #e9ecef;
+    transition: all 0.2s ease;
+}
+
+.user-table tbody tr:hover,
+.data-table tbody tr:hover {
+    background: #f0f1ff;
+}
+
+.user-table tbody tr.active,
+.data-table tbody tr.active {
+    background: #f0f9ff;
+}
+
+.user-table tbody tr.selected {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+    border-left: 4px solid #667eea;
+    font-weight: 600;
+}
+
+.user-table tbody tr.selected:hover {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.3) 0%, rgba(118, 75, 162, 0.3) 100%);
+}
+
+/* Estilo para linhas clicáveis na tabela de rotinas */
+.data-table tbody tr[ng-dblclick] {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Estilo para linhas clicáveis na tabela de rotinas (adicionar) */
+.data-table tbody tr[ng-dblclick]:hover {
+    background: #e8f4fd;
+    border-left: 3px solid #28a745;
+    transform: translateX(3px);
+}
+
+/* Estilo para linhas clicáveis na tabela de permissões (remover) */
+.data-table tbody tr[ng-dblclick][title*="remover"]:hover {
+    background: #ffeaea;
+    border-left: 3px solid #dc3545;
+    transform: translateX(3px);
+}
+
+.user-table
+    padding: 12px;
+    color: #333;
+    font-size: 14px;
+}
+
+.user-table td:first-child,
+.data-table td:first-child {
+    font-weight: 600;
+    color: #667eea;
+    width: 50px;
+    text-align: center;
+}
+
+button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 1200px) {
+    .columns-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .columns-container {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .column h2 {
+        font-size: 16px;
+    }
+}
+
+/* Scrollbar customizado */
+.column-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.column-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.column-content::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 3px;
+}
+
+.column-content::-webkit-scrollbar-thumb:hover {
+    background: #764ba2;
+}
